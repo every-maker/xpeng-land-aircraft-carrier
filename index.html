@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小鹏汇天「陆地航母」｜分体式飞行汽车调研与安全分析</title>
+<meta name="description" content="飞行汽车技术基础课程作业：小鹏汇天分体式飞行汽车「陆地航母」的技术、场景、市场全方位调研，以及基于系统安全工程的深度安全分析。">
+<meta name="theme-color" content="#060a12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1424'/%3E%3Cpath d='M16 6l8 14h-5l-3-5-3 5H8z' fill='%2335e0ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="#top">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__text">陆地航母 <em>Land Aircraft Carrier</em></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="章节导航">
+      <a href="#overview">概览</a>
+      <a href="#tech">技术</a>
+      <a href="#feasibility">可行性</a>
+      <a href="#scenes">场景</a>
+      <a href="#market">市场</a>
+      <a href="#safety">安全分析</a>
+      <a href="#conclusion">结论</a>
+      <a href="#refs">参考</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero__grid" aria-hidden="true"></div>
+    <div class="wrap hero__inner">
+      <p class="eyebrow">飞行汽车技术基础 · 课程作业 1 &amp; 2</p>
+      <h1 class="hero__title">小鹏汇天<span class="grad">「陆地航母」</span></h1>
+      <p class="hero__sub">一台能把飞机装进后备箱的 6×6 增程汽车，加一架双座纯电飞行器。<br>本页用尽量短的篇幅，拆解它的技术路线、场景与市场，以及它的安全边界。</p>
+      <div class="hero__meta">
+        <span class="pill">分体式构型</span>
+        <span class="pill">2026 年下半年量产交付</span>
+        <span class="pill">售价 ≤ 200 万元</span>
+        <span class="pill">C 照即可驾驶陆行体</span>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><span class="metric__num">6×6</span><span class="metric__label">三轴六轮全驱<br>后轮转向</span></div>
+        <div class="metric"><span class="metric__num">5.5<span>m</span></span><span class="metric__label">陆行体车长<br>宽高各 2 m</span></div>
+        <div class="metric"><span class="metric__num">1000<span>km+</span></span><span class="metric__label">CLTC 综合续航<br>（增程式）</span></div>
+        <div class="metric"><span class="metric__num">500<span>km+</span></span><span class="metric__label">飞行体最大航程<br>（官方公布）</span></div>
+        <div class="metric"><span class="metric__num">5<span>min</span></span><span class="metric__label">陆行体与飞行体<br>一键自动分合</span></div>
+        <div class="metric"><span class="metric__num">2<span>座</span></span><span class="metric__label">飞行体载员<br>纯电分布式推进</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 01 概览 ============ -->
+  <section class="section" id="overview">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow">01 / 产品概览</p>
+        <h2>把「四个痛点」拆成三件东西</h2>
+        <p class="lead">传统轻型飞机有四个绕不开的痛点：<strong>储存难、补能难、移动难、学习难</strong>。小鹏汇天的解法不是让汽车长出翅膀，而是把「飞行」这一段从车里拆出来——一台负责跑路的陆行体，一架负责飞的飞行体，以及一套把两者自动锁在一起的机构。</p>
+      </header>
+
+      <div class="split">
+        <figure class="figure reveal">
+          <svg viewBox="0 0 820 430" role="img" aria-label="陆地航母系统组成示意图：陆行体、飞行体与自动分合机构">
+            <defs>
+              <linearGradient id="gWing" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#35e0ff" stop-opacity=".28"/>
+                <stop offset="100%" stop-color="#6f8cff" stop-opacity=".10"/>
+              </linearGradient>
+            </defs>
+
+            <!-- 地面 -->
+            <line x1="40" y1="372" x2="780" y2="372" stroke="rgba(255,255,255,.16)" stroke-width="1"/>
+            <line x1="40" y1="378" x2="780" y2="378" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+
+            <!-- 陆行体 -->
+            <rect x="112" y="296" width="596" height="62" rx="16" fill="rgba(53,224,255,.05)" stroke="#3fbfe6" stroke-width="1.4"/>
+            <path d="M258 296 h150 l-34 -26 h-92 z" fill="rgba(255,255,255,.05)" stroke="#3fbfe6" stroke-width="1.2"/>
+            <rect x="272" y="276" width="232" height="9" rx="4.5" fill="rgba(255,198,92,.16)" stroke="rgba(255,198,92,.7)" stroke-width="1"/>
+            <circle cx="190" cy="362" r="25" fill="#0b1320" stroke="#5fd0f0" stroke-width="1.4"/>
+            <circle cx="190" cy="362" r="9" fill="none" stroke="#5fd0f0" stroke-width="1.2"/>
+            <circle cx="410" cy="362" r="25" fill="#0b1320" stroke="#5fd0f0" stroke-width="1.4"/>
+            <circle cx="410" cy="362" r="9" fill="none" stroke="#5fd0f0" stroke-width="1.2"/>
+            <circle cx="630" cy="362" r="25" fill="#0b1320" stroke="#5fd0f0" stroke-width="1.4"/>
+            <circle cx="630" cy="362" r="9" fill="none" stroke="#5fd0f0" stroke-width="1.2"/>
+            <text x="410" y="370" text-anchor="middle" font-size="12" fill="#8fdcf5" font-family="ui-monospace, Consolas, monospace">6 × 6</text>
+
+            <!-- 飞行体 -->
+            <rect x="252" y="162" width="258" height="52" rx="26" fill="url(#gWing)" stroke="#9ad8ff" stroke-width="1.4"/>
+            <path d="M302 162 q30 -28 76 -28 q46 0 78 28 z" fill="rgba(255,255,255,.06)" stroke="#9ad8ff" stroke-width="1.2"/>
+            <circle cx="345" cy="146" r="4" fill="#cfeaff"/>
+            <circle cx="410" cy="146" r="4" fill="#cfeaff"/>
+            <circle cx="470" cy="146" r="4" fill="#cfeaff"/>
+
+            <!-- 机臂与旋翼 -->
+            <g stroke="#9ad8ff" stroke-width="1.4" fill="none">
+              <line x1="300" y1="162" x2="246" y2="114"/>
+              <line x1="352" y1="160" x2="356" y2="88"/>
+              <line x1="410" y1="160" x2="466" y2="88"/>
+              <line x1="462" y1="162" x2="576" y2="114"/>
+            </g>
+            <g fill="none" stroke="#7fe3ff" stroke-width="1.2" opacity=".9">
+              <circle cx="246" cy="114" r="22"/><circle cx="356" cy="88" r="22"/>
+              <circle cx="466" cy="88" r="22"/><circle cx="576" cy="114" r="22"/>
+              <line x1="226" y1="114" x2="266" y2="114"/><line x1="336" y1="88" x2="376" y2="88"/>
+              <line x1="446" y1="88" x2="486" y2="88"/><line x1="556" y1="114" x2="596" y2="114"/>
+            </g>
+            <text x="410" y="52" text-anchor="middle" font-size="13" fill="#9ad8ff" font-family="ui-monospace, Consolas, monospace">飞行体 · 双座 · 纯电</text>
+
+            <!-- 分合箭头 -->
+            <g stroke="#ffc65c" stroke-width="1.3" stroke-dasharray="5 5">
+              <line x1="330" y1="220" x2="330" y2="272"/>
+              <line x1="492" y1="220" x2="492" y2="272"/>
+            </g>
+            <path d="M330 278 l-4.5 -9 h9 z" fill="#ffc65c"/>
+            <path d="M492 278 l-4.5 -9 h9 z" fill="#ffc65c"/>
+            <path d="M330 214 l-4.5 9 h9 z" fill="#ffc65c" opacity=".55"/>
+            <path d="M492 214 l-4.5 9 h9 z" fill="#ffc65c" opacity=".55"/>
+            <text x="411" y="250" text-anchor="middle" font-size="12" fill="#ffc65c" font-family="ui-monospace, Consolas, monospace">自动分合 ≈ 5 min</text>
+
+            <text x="410" y="404" text-anchor="middle" font-size="12" fill="#7d8fb0" font-family="ui-monospace, Consolas, monospace">陆行体 · 增程 · 6×6 · CLTC 1000 km+</text>
+          </svg>
+          <figcaption>图 1 · 系统组成示意（示意图，非工程图）</figcaption>
+        </figure>
+
+        <div class="stack">
+          <article class="card card--accent reveal">
+            <h3><span class="idx">A</span>陆行体：会跑的「机库 + 充电宝」</h3>
+            <p>5.5 × 2 × 2 m 的车身，三轴六轮 6×6 全驱并带后轮转向；增程式混合动力，CLTC 综合续航 1000 km 以上，可给飞行体补能 5–6 次。后备舱能完整收纳折叠后的飞行体，普通 C 照即可驾驶。</p>
+          </article>
+          <article class="card reveal">
+            <h3><span class="idx">B</span>飞行体：双座纯电多旋翼</h3>
+            <p>分布式电推进，纯电驱动，双座全景座舱；手动与自动两种飞行模式，单杆操纵并配备份切换开关，主操纵失效时可切换自动返航。机臂可折叠、起落架可收放。</p>
+          </article>
+          <article class="card reveal">
+            <h3><span class="idx">C</span>分合机构：整套方案的技术枢纽</h3>
+            <p>车载自动分合机构是一键操作的核心：分离后飞行体机臂展开、起落架撑起即可起飞；落地后陆行体可自动寻位、精准对接并锁定。它是全球首创，也是新增的复杂单点（详见安全分析 HZ-03）。</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table class="table">
+          <caption>表 1 · 产品定位一览（据公开报道整理）</caption>
+          <tbody>
+            <tr><th>研制单位</th><td>广东汇天航空航天科技有限公司（小鹏汇天），小鹏汽车生态企业</td></tr>
+            <tr><th>产品形态</th><td>全球首款量产级<strong>分体式</strong>飞行汽车：陆行体 + 飞行体 + 车载自动分合机构</td></tr>
+            <tr><th>产品代号</th><td>飞行体代号 X3-F</td></tr>
+            <tr><th>价格与交付</th><td>售价不超过 200 万元；计划 2026 年下半年量产交付</td></tr>
+            <tr><th>制造与产能</th><td>广州黄埔智造基地，首期约 18 万 m²，规划飞行体年产能 1 万台</td></tr>
+            <tr><th>使用门槛</th><td>陆行体按乘用车管理（C 照）；飞行需另取飞行执照并申请空域</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <aside class="callout reveal">
+        <p class="callout__title">路线取舍：为什么不造「一体式」？</p>
+        <p>分体式的代价是放弃了「边开边飞」，换来三件事：飞行器重量不必迁就公路法规、飞行体可以单独走适航审定、地面与空中两套法规体系可以解耦。对第一款量产产品而言，这是一次务实的工程妥协，而不是技术炫技。</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ 02 技术拆解 ============ -->
+  <section class="section section--alt" id="tech">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow">02 / 技术拆解</p>
+        <h2>参数、构型与五项关键技术</h2>
+        <p class="lead">官方口径下的核心指标如下。需要说明：飞行体的巡航速度与航程属于厂商公布值，最终应以型号合格审定数据为准，这一点在下一节的可行性分析中会展开讨论。</p>
+      </header>
+
+      <div class="grid grid--2">
+        <div class="table-wrap reveal">
+          <table class="table">
+            <caption>表 2 · 陆行体（地面模块）</caption>
+            <tbody>
+              <tr><th>车身尺寸</th><td>5.5 × 2.0 × 2.0 m</td></tr>
+              <tr><th>驱动形式</th><td>三轴六轮，6×6 全轮驱动 + 后轮转向</td></tr>
+              <tr><th>动力系统</th><td>增程式混合动力（发动机发电），800V 高压架构</td></tr>
+              <tr><th>综合续航</th><td>CLTC &gt; 1000 km</td></tr>
+              <tr><th>补能能力</th><td>可为飞行体补能 5–6 次</td></tr>
+              <tr><th>驾驶资格</th><td>C1 / C2 小型汽车驾驶证</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-wrap reveal">
+          <table class="table">
+            <caption>表 3 · 飞行体（空中模块 X3-F）</caption>
+            <tbody>
+              <tr><th>气动构型</th><td>多轴多桨分布式电推进，纯电驱动</td></tr>
+              <tr><th>载员</th><td>2 人（双座全景座舱）</td></tr>
+              <tr><th>巡航速度</th><td>360 km/h（官方公布）</td></tr>
+              <tr><th>最大航程</th><td>&gt; 500 km（官方公布）</td></tr>
+              <tr><th>操纵方式</th><td>单杆操纵，手动 / 自动双模式，具备份切换与自动返航</td></tr>
+              <tr><th>收放方式</th><td>机臂折叠 + 起落架收放，随陆行体运输</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid--3 reveal">
+        <article class="card">
+          <h3>① 分布式电推进</h3>
+          <p>多个独立电机—桨叶单元并联工作，通过推力差动实现姿态控制。官方称单桨失效后仍可保持飞行能力——这正是多旋翼构型相对单发直升机最大的安全红利。</p>
+        </article>
+        <article class="card">
+          <h3>② 800V 高压 + 增程补能</h3>
+          <p>陆行体既是运输工具也是「移动充电桩」：增程器发电、高压平台快充，把飞行体最头疼的地面补能问题转移给汽车解决。</p>
+        </article>
+        <article class="card">
+          <h3>③ 自动分合与折叠机臂</h3>
+          <p>一键完成对准、锁止、上电与自检，5 分钟内完成分离或结合；机臂与起落架的折叠机构决定了整套方案的收纳体积与运输效率。</p>
+        </article>
+        <article class="card">
+          <h3>④ 单杆操纵与自动飞行</h3>
+          <p>用一根操纵杆 + 备份开关替代传统直升机复杂的总距/周期变距，配合自动航线与自动返航，把「学习难」压缩到可控范围。</p>
+        </article>
+        <article class="card">
+          <h3>⑤ 融合感知与辅助决策</h3>
+          <p>多维环境融合感知、智能碰撞预警，为低空障碍物规避与起降阶段提供辅助；但感知是「辅助」，不是「免责」。</p>
+        </article>
+        <article class="card">
+          <h3>⑥ 轻量化复材与车规供应链</h3>
+          <p>复材机身 + 汽车工业的电子电气架构与供应链，是它能把价格压在 200 万元级、并规划年产万台的根本原因。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 可行性 ============ -->
+  <section class="section" id="feasibility">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow">03 / 技术可行性</p>
+        <h2>工程上可行，指标偏乐观，卡点在取证</h2>
+        <p class="lead">把六项关键技术按成熟度排开，可以看出：真正的不确定性不在「能不能飞」，而在「能不能按公布指标、按民航要求、按成本目标飞」。</p>
+      </header>
+
+      <div class="table-wrap reveal">
+        <table class="table table--dense">
+          <caption>表 4 · 关键技术成熟度判断（TRL 为课程分析估计值）</caption>
+          <thead>
+            <tr><th>技术方向</th><th>成熟度</th><th>关键难点</th><th>判断</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>多旋翼分布式电推进</td><td><span class="tag tag--ok">较成熟</span></td><td>气动效率低，航程与载荷天然受限</td><td>可行</td></tr>
+            <tr><td>增程补能 + 800V 平台</td><td><span class="tag tag--ok">成熟</span></td><td>车—机能量接口、线缆与接插件重量</td><td>可行</td></tr>
+            <tr><td>自动分合机构</td><td><span class="tag tag--warn">样机验证</span></td><td>对接精度、锁止可靠性、反复使用疲劳</td><td>需重点验证</td></tr>
+            <tr><td>折叠机臂 / 起落架</td><td><span class="tag tag--warn">样机验证</span></td><td>结构疲劳、线束反复弯折、锁紧失效</td><td>需重点验证</td></tr>
+            <tr><td>单杆操纵 + 自动飞行</td><td><span class="tag tag--warn">样机验证</span></td><td>人机工效、失效瞬态处置、训练体系</td><td>可行，依赖训练</td></tr>
+            <tr><td>适航审定（TC / PC）</td><td><span class="tag tag--risk">进行中</span></td><td>无同类先例的专用条件、符合性方法</td><td>关键路径</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid grid--3">
+        <article class="card card--warn reveal">
+          <h3>疑点一：指标与构型的物理张力</h3>
+          <p>多旋翼构型悬停效率低，360 km/h 巡航 + 500 km 航程意味着约 1.4 小时续航，对纯电多旋翼而言相当激进。更合理的解读是「最大速度」与「理想条件航程」。课程结论：<strong>把它当作上限值，而非日常可用值</strong>，等 TC 数据。</p>
+        </article>
+        <article class="card reveal">
+          <h3>疑点二：分合机构是新增单点</h3>
+          <p>传统飞机没有「和汽车对接」这一步。机构带来对准、锁止、上电、通信四类新失效模式，必须用互锁逻辑保证「未锁到位不得起飞」，并纳入 FHA 与 FTA（见 HZ-03）。</p>
+        </article>
+        <article class="card reveal">
+          <h3>疑点三：重量—成本—航程三角</h3>
+          <p>折叠机构、增程器、高压线束都在吃重量预算。要同时满足 2 座、500 km、200 万元三个条件，只能靠复材比例与规模化摊薄——这也解释了为什么必须先建年产万台的工厂。</p>
+        </article>
+      </div>
+
+      <aside class="callout callout--ok reveal">
+        <p class="callout__title">可行性小结</p>
+        <p>技术路线成立、工程可实现，且已经走到「生产线贯通 + 规模化试飞」的阶段。<strong>真正的门槛是适航取证与运行体系</strong>，而不是飞行本身。对课程作业而言，这是一个「技术可行性高、商业化可行性中等、运行可行性待观察」的典型样本。</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ 04 场景 ============ -->
+  <section class="section section--alt" id="scenes">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow">04 / 应用场景</p>
+        <h2>先做「限定场景」，再谈通勤</h2>
+        <p class="lead">小鹏汇天自己给出的路径是三步走：分体式（限定场景）→ 高速长航程 eVTOL（典型场景）→ 陆空一体式（门到门）。所以评价这台车，应该用「文旅装备」的尺子，而不是「通勤工具」的尺子。</p>
+      </header>
+
+      <div class="scenes">
+        <article class="scene reveal">
+          <div class="scene__top"><h3>景区与飞行营地观光</h3><span class="score">90</span></div>
+          <div class="bar"><i style="--w:90%"></i></div>
+          <p>起降点固定、空域相对干净、客单价高。官方已规划 200 多个飞行营地，这是最现实的第一个现金流场景。</p>
+        </article>
+        <article class="scene reveal">
+          <div class="scene__top"><h3>高端私人出行 / 收藏</h3><span class="score">85</span></div>
+          <div class="bar"><i style="--w:85%"></i></div>
+          <p>「车能装飞机」本身就是极强的消费理由，200 万元级定价对标超跑而非交通工具，早期客户以尝鲜型高净值人群为主。</p>
+        </article>
+        <article class="scene reveal">
+          <div class="scene__top"><h3>应急救援与医疗转运</h3><span class="score">70</span></div>
+          <div class="bar"><i style="--w:70%"></i></div>
+          <p>越障、短途转运、高速事故救援都是刚需；但需要 24 小时值班、夜航与复杂气象能力，现阶段的运行限制仍是障碍。</p>
+        </article>
+        <article class="scene reveal">
+          <div class="scene__top"><h3>公务巡查 / 电力巡检</h3><span class="score">45</span></div>
+          <div class="bar"><i style="--w:45%"></i></div>
+          <p>载人平台做巡检性价比不如无人机；只有在「人到现场处置」的场合才有优势。</p>
+        </article>
+        <article class="scene reveal">
+          <div class="scene__top"><h3>城际 / 城市通勤</h3><span class="score">30</span></div>
+          <div class="bar"><i style="--w:30%"></i></div>
+          <p>受空域审批、起降点密度、噪声与成本四重约束，短期内不具备通勤价值，属于第三步战略的目标。</p>
+        </article>
+      </div>
+
+      <ol class="steps reveal">
+        <li><span class="steps__no">第一步</span><strong>分体式 · 限定场景</strong><p>景区、营地、公共服务；用规模化量产验证商业模式与产业链。</p></li>
+        <li><span class="steps__no">第二步</span><strong>高速长航程 eVTOL · 典型场景</strong><p>场站之间的城际交通，解决「点到点」的空中出行。</p></li>
+        <li><span class="steps__no">第三步</span><strong>陆空一体式 · 门到门</strong><p>真正的 3D 立体交通，整车既能跑也能飞。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ 05 市场 ============ -->
+  <section class="section" id="market">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow">05 / 市场可行性</p>
+        <h2>卖的不是飞机，是「低空体验」</h2>
+        <p class="lead">低空经济的政策红利是真实的，但落到单个产品上，收入结构决定了它更像「高端消费电子 + 通航运营」的混合体：一次性卖车，长期靠营地、培训、维保与运营分成。</p>
+      </header>
+
+      <div class="grid grid--4 reveal">
+        <div class="kpi"><span class="kpi__num">1.06<span>万亿</span></span><p>2026 年中国低空经济规模（赛迪顾问乐观预测）</p></div>
+        <div class="kpi"><span class="kpi__num">1<span>万台/年</span></span><p>广州基地规划飞行体年产能</p></div>
+        <div class="kpi"><span class="kpi__num">3000<span>+</span></span><p>2025 年初公开报道的预订量</p></div>
+        <div class="kpi"><span class="kpi__num">200<span>+</span></span><p>规划中的飞行营地数量</p></div>
+      </div>
+
+      <div class="grid grid--2">
+        <article class="card reveal">
+          <h3>收入模型</h3>
+          <ul class="list">
+            <li><strong>整车销售</strong>：≤200 万元/台，早期毛利主要来源。</li>
+            <li><strong>营地与运营</strong>：起降平台、飞行体验、观光航线分成。</li>
+            <li><strong>培训与执照</strong>：飞行培训是持续性收入，也是安全门槛。</li>
+            <li><strong>维保与备件</strong>：航空器级别的定检体系，长期现金流。</li>
+          </ul>
+        </article>
+        <article class="card reveal">
+          <h3>成本与规模化</h3>
+          <ul class="list">
+            <li>复材机身、分布式电推进、折叠机构是三大成本项。</li>
+            <li>年产万台是摊薄成本的前提，但需求端能否消化是问号。</li>
+            <li>车规级供应链（电池、电机、电控）是相对同行的成本优势。</li>
+            <li>保险费率、维修网络、二手残值体系尚未建立。</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table class="table table--dense">
+          <caption>表 5 · 同类产品对比（公开信息，课程分析用）</caption>
+          <thead>
+            <tr><th>产品</th><th>厂商</th><th>构型</th><th>载人 / 载荷</th><th>航程或续航</th><th>取证状态</th><th>定位</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>陆地航母</strong></td><td>小鹏汇天</td><td>分体式：6×6 汽车 + 多旋翼</td><td>飞行体 2 人</td><td>500 km+（官方）</td><td>TC / PC 推进中</td><td>个人消费 + 文旅</td></tr>
+            <tr><td>EH216-S</td><td>亿航智能</td><td>一体式多旋翼</td><td>2 人</td><td>约 30 km / 25 min</td><td>TC、PC、AC 已取得</td><td>低空观光</td></tr>
+            <tr><td>V2000CG 凯瑞鸥</td><td>峰飞航空</td><td>复合翼</td><td>货运（吨级）</td><td>200 km 级</td><td>取证推进中</td><td>支线物流</td></tr>
+            <tr><td>AE200</td><td>沃飞长空</td><td>倾转旋翼</td><td>5 座级</td><td>200 km 级</td><td>审定中</td><td>城市空中交通</td></tr>
+            <tr><td>Joby S4</td><td>Joby Aviation</td><td>倾转旋翼</td><td>4 客 + 1 飞行员</td><td>约 160 km</td><td>FAA 审定中</td><td>空中出租车</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">← 左右滑动查看完整表格 →</p>
+
+      <div class="swot reveal">
+        <div class="swot__cell swot__cell--s"><h3>S · 优势</h3><ul>
+          <li>全球唯一量产级分体式方案，形态差异化极强</li>
+          <li>车规供应链与成本控制能力</li>
+          <li>C 照即可「带着飞机走」，使用门槛低</li>
+          <li>营地 + 渠道 + 品牌先发</li>
+        </ul></div>
+        <div class="swot__cell swot__cell--w"><h3>W · 劣势</h3><ul>
+          <li>售价高，目标客群窄</li>
+          <li>飞行体关键指标待 TC 数据验证</li>
+          <li>分合机构增加复杂度与维修成本</li>
+          <li>维保、保险、残值体系空白</li>
+        </ul></div>
+        <div class="swot__cell swot__cell--o"><h3>O · 机会</h3><ul>
+          <li>低空经济政策与地方试点支持</li>
+          <li>文旅、应急采购的 B 端订单</li>
+          <li>高净值人群的尝鲜消费</li>
+          <li>海外市场与适航互认的长期空间</li>
+        </ul></div>
+        <div class="swot__cell swot__cell--t"><h3>T · 威胁</h3><ul>
+          <li>亿航等已取证者抢先落地运营</li>
+          <li>一体化 eVTOL 成本持续下探</li>
+          <li>空域与安全监管趋严</li>
+          <li>单次事故的舆论放大效应</li>
+        </ul></div>
+      </div>
+
+      <aside class="callout reveal">
+        <p class="callout__title">市场结论</p>
+        <p>短期看，它是「卖得动的奢侈品」，不是「用得上的交通工具」；中期看，成败取决于<strong>单机成本、营地密度、空域审批效率</strong>三件事。年产万台的目标若实现，价格下探与场景扩张才有讨论空间。</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ 06 安全分析 ============ -->
+  <section class="section section--alt" id="safety">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow">06 / 安全分析 · 作业二</p>
+        <h2>把「会飞」翻译成「可接受的风险」</h2>
+        <p class="lead">系统安全工程的核心不是消灭故障，而是证明「故障发生后仍然安全」。下面按 FHA → 风险矩阵 → 冗余架构 → 适航合规的顺序，对陆地航母做一次简化但完整的梳理。</p>
+      </header>
+
+      <div class="grid grid--2">
+        <article class="card reveal">
+          <h3>分析依据与流程</h3>
+          <ul class="list">
+            <li><strong>ARP4754A / ARP4761</strong>：系统研制流程与安全评估方法（FHA、PASA、FTA、CCA）。</li>
+            <li><strong>DO-178C / DO-254</strong>：机载软件与复杂电子硬件的研制保证。</li>
+            <li><strong>EASA SC-VTOL-01</strong>：审定类 VTOL 的专用条件，被广泛借鉴。</li>
+            <li><strong>民航局专用条件</strong>：2025 年 3 月针对该型号发布征求意见稿，是本案最直接的审定依据。</li>
+          </ul>
+        </article>
+        <article class="card reveal">
+          <h3>安全目标（量级参考）</h3>
+          <ul class="list">
+            <li>灾难性失效：≤ 1×10⁻⁹ / 飞行小时</li>
+            <li>危险失效：≤ 1×10⁻⁷ / 飞行小时</li>
+            <li>上述为审定类 VTOL 的通用量级，具体以局方专用条件为准。</li>
+            <li>对「限定场景 + 隔离空域」的运行，风险可接受性还可结合地面第三方风险一并评估。</li>
+          </ul>
+        </article>
+      </div>
+
+      <h3 class="sub-head reveal">6.1 五层安全架构</h3>
+      <div class="layers reveal">
+        <div class="layer"><span class="layer__no">L1</span><div><strong>构型冗余</strong><p>多轴多桨分布式电推进，单桨失效仍可控；飞控、导航、供电关键链路双余度。</p></div></div>
+        <div class="layer"><span class="layer__no">L2</span><div><strong>能源安全</strong><p>电池包分区隔离、热失控监测与定向泄压、高压互锁；地面补能由陆行体承担，减少外接操作。</p></div></div>
+        <div class="layer"><span class="layer__no">L3</span><div><strong>操纵与人机</strong><p>单杆操纵 + 备份切换开关，主操纵失效自动返航；手动 / 自动双模式，降低人为差错概率。</p></div></div>
+        <div class="layer"><span class="layer__no">L4</span><div><strong>运行边界</strong><p>限定场景起步：营地起降、隔离空域、电子围栏、气象与载重门槛，把「不可控」挡在起飞前。</p></div></div>
+        <div class="layer"><span class="layer__no">L5</span><div><strong>组织与审定</strong><p>TC / PC / AC 三证 + 运行合格证 + 驾驶员执照 + 持续适航与维修体系，构成制度层的最后一道闸。</p></div></div>
+      </div>
+
+      <h3 class="sub-head reveal">6.2 危险源清单与风险评价</h3>
+      <p class="note reveal">S = 严重性（I 轻微 / II 较大 / III 危险 / IV 灾难性），L = 可能性（A 极不可能 / B 很少 / C 偶尔 / D 可能 / E 频繁）。初始风险为缓解前评价，残余风险为采取缓解措施后的预期水平。</p>
+
+      <div class="table-wrap reveal">
+        <table class="table table--dense table--risk">
+          <caption>表 6 · 危险源识别与风险缓解（简化 FHA）</caption>
+          <thead>
+            <tr><th>编号</th><th>危险源 / 失效模式</th><th>可能后果</th><th>S</th><th>L</th><th>初始</th><th>主要缓解措施</th><th>残余</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">HZ-01</td><td>单桨 / 单电机失效</td><td>推力不对称、姿态扰动</td><td>III</td><td>C</td><td><span class="risk risk--high">高</span></td>
+              <td>多轴冗余 + 飞控推力重构；失效告警与自动改平</td><td><span class="risk risk--low">低</span></td>
+            </tr>
+            <tr>
+              <td class="mono">HZ-02</td><td>动力电池热失控</td><td>起火、能量骤降、迫降</td><td>IV</td><td>B</td><td><span class="risk risk--high">高</span></td>
+              <td>电池包分区隔离、热失控预警、定向泄压、阻燃结构；地面补能由陆行体完成</td><td><span class="risk risk--med">中</span></td>
+            </tr>
+            <tr>
+              <td class="mono">HZ-03</td><td>分合机构未锁止 / 误分离</td><td>起飞时脱落或空中分离</td><td>IV</td><td>B</td><td><span class="risk risk--high">高</span></td>
+              <td>机械 + 电气双锁、锁到位传感、起飞互锁；分合过程禁止载人；纳入 FTA 与疲劳试验</td><td><span class="risk risk--low">低</span></td>
+            </tr>
+            <tr>
+              <td class="mono">HZ-04</td><td>飞控 / 导航失效</td><td>失控、偏航、丢失位置</td><td>IV</td><td>C</td><td><span class="risk risk--cat">极高</span></td>
+              <td>双余度飞控、GNSS + IMU + 视觉融合、自动返航与悬停等待</td><td><span class="risk risk--med">中</span></td>
+            </tr>
+            <tr>
+              <td class="mono">HZ-05</td><td>主操纵杆失效</td><td>失去人工操纵能力</td><td>III</td><td>C</td><td><span class="risk risk--high">高</span></td>
+              <td>备份切换开关、自动返航、简化操纵逻辑降低误操作</td><td><span class="risk risk--low">低</span></td>
+            </tr>
+            <tr>
+              <td class="mono">HZ-06</td><td>低空障碍物 / 风切变</td><td>碰撞、失控</td><td>III</td><td>D</td><td><span class="risk risk--high">高</span></td>
+              <td>融合感知与碰撞预警、电子围栏、气象门槛、限定航线</td><td><span class="risk risk--med">中</span></td>
+            </tr>
+            <tr>
+              <td class="mono">HZ-07</td><td>陆行体载机行驶</td><td>重心升高、视野受限导致交通事故</td><td>III</td><td>C</td><td><span class="risk risk--high">高</span></td>
+              <td>6×6 + 后轮转向、载荷与重心感知、限速与稳定性控制</td><td><span class="risk risk--low">低</span></td>
+            </tr>
+            <tr>
+              <td class="mono">HZ-08</td><td>人为因素：训练不足 / 越界飞行</td><td>违规运行、可控飞行撞地</td><td>III</td><td>D</td><td><span class="risk risk--high">高</span></td>
+              <td>执照与培训、营地运营托管、电子围栏与飞行前检查单</td><td><span class="risk risk--med">中</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">← 左右滑动查看完整表格 →</p>
+
+      <h3 class="sub-head reveal">6.3 风险矩阵</h3>
+      <div class="matrix reveal">
+        <div class="matrix__inner">
+          <div class="matrix__corner">S \ L</div>
+          <div class="matrix__col">A 极不可能</div>
+          <div class="matrix__col">B 很少</div>
+          <div class="matrix__col">C 偶尔</div>
+          <div class="matrix__col">D 可能</div>
+          <div class="matrix__col">E 频繁</div>
+
+          <div class="matrix__row">IV 灾难性</div>
+          <div class="mcell mcell--med"></div>
+          <div class="mcell mcell--high"><span class="chip">HZ-02</span><span class="chip">HZ-03</span></div>
+          <div class="mcell mcell--cat"><span class="chip">HZ-04</span></div>
+          <div class="mcell mcell--cat"></div>
+          <div class="mcell mcell--cat"></div>
+
+          <div class="matrix__row">III 危险</div>
+          <div class="mcell mcell--low"></div>
+          <div class="mcell mcell--med"></div>
+          <div class="mcell mcell--high"><span class="chip">HZ-01</span><span class="chip">HZ-05</span><span class="chip">HZ-07</span></div>
+          <div class="mcell mcell--high"><span class="chip">HZ-06</span><span class="chip">HZ-08</span></div>
+          <div class="mcell mcell--cat"></div>
+
+          <div class="matrix__row">II 较大</div>
+          <div class="mcell mcell--low"></div>
+          <div class="mcell mcell--med"></div>
+          <div class="mcell mcell--med"></div>
+          <div class="mcell mcell--high"></div>
+          <div class="mcell mcell--high"></div>
+
+          <div class="matrix__row">I 轻微</div>
+          <div class="mcell mcell--low"></div>
+          <div class="mcell mcell--low"></div>
+          <div class="mcell mcell--low"></div>
+          <div class="mcell mcell--med"></div>
+          <div class="mcell mcell--med"></div>
+        </div>
+        <div class="legend">
+          <span><i class="lg lg--low"></i>低</span>
+          <span><i class="lg lg--med"></i>中</span>
+          <span><i class="lg lg--high"></i>高</span>
+          <span><i class="lg lg--cat"></i>极高（不可接受）</span>
+        </div>
+      </div>
+
+      <h3 class="sub-head reveal">6.4 适航与运行合规</h3>
+      <div class="table-wrap reveal">
+        <table class="table table--dense">
+          <caption>表 7 · 证件与运行条件（据公开报道整理，以局方公告为准）</caption>
+          <thead>
+            <tr><th>项目</th><th>作用</th><th>当前状态</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>型号合格证 TC</td><td>证明型号设计符合适航要求</td><td>2024-03 申请受理；2025-03 专用条件征求意见；处符合性确认阶段</td></tr>
+            <tr><td>生产许可证 PC</td><td>证明批量生产质量体系合格</td><td>2025-05 由民航中南地区管理局受理</td></tr>
+            <tr><td>标准适航证 AC</td><td>单机允许飞行</td><td>取证后逐架颁发</td></tr>
+            <tr><td>运行合格证 OC</td><td>运营人从事商业载人运行的资质</td><td>商业化运营前取得</td></tr>
+            <tr><td>人员与空域</td><td>驾驶员执照、飞行计划与空域批复</td><td>依托营地与培训体系落地</td></tr>
+            <tr><td>陆行体车辆合规</td><td>进入工信部公告、取得 3C 认证</td><td>按乘用车体系管理</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-head reveal">6.5 安全结论</h3>
+      <div class="grid grid--2">
+        <article class="card card--ok reveal">
+          <h3>可以接受的三个理由</h3>
+          <ul class="list">
+            <li>构型本身自带冗余：分布式电推进天然抗单点失效，比单发直升机更「容错」。</li>
+            <li>运行边界先收紧：限定场景 + 隔离空域 + 营地起降，把风险限制在可控空间内。</li>
+            <li>审定路径清晰：专用条件、TC/PC 受理都已在走流程，不是「无监管飞行」。</li>
+          </ul>
+        </article>
+        <article class="card card--warn reveal">
+          <h3>仍需回答的三个问题</h3>
+          <ul class="list">
+            <li>分合机构的失效模式是否完整纳入 FHA？「未锁止起飞」的探测与互锁是否可达 10⁻⁹ 量级？</li>
+            <li>单桨失效后的可控飞行包线有多大？在低速悬停与高速巡航两种状态下是否都成立？</li>
+            <li>电池热失控的蔓延抑制时间、迫降策略与整机降落伞方案，公开信息仍不充分。</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 07 结论 ============ -->
+  <section class="section" id="conclusion">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow">07 / 结论</p>
+        <h2>它更像一台能飞的「大玩具」，但把行业推到了产线上</h2>
+      </header>
+      <div class="conclusions reveal">
+        <div class="conclusion"><span>技术</span><p>路线成立、工程可行，关键指标需以 TC 数据为准；分合机构与折叠结构是新的验证重点。</p></div>
+        <div class="conclusion"><span>场景</span><p>先文旅、再应急、后通勤。用「限定场景」换取安全与商业的双重可控。</p></div>
+        <div class="conclusion"><span>市场</span><p>短期是高价体验型消费，长期看成本、营地密度与空域效率。</p></div>
+        <div class="conclusion"><span>安全</span><p>冗余构型 + 收紧运行边界 + 适航审定，构成三层防线；透明度（数据与事故披露）是信任的前提。</p></div>
+      </div>
+      <blockquote class="quote reveal">
+        <p>它未必是通勤革命的答案，但它是飞行汽车从 PPT 走到量产线的关键一步——而这一步，恰好由一家中国车企先迈了出去。</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ============ 08 参考 ============ -->
+  <section class="section section--alt" id="refs">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow">08 / 参考资料</p>
+        <h2>资料来源</h2>
+        <p class="lead">以下均为公开报道与企业公开信息，访问时间 2026 年 11 月。厂商公布的技术指标未经独立验证，页面中的分析与判断为课程作业观点。</p>
+      </header>
+      <ol class="refs reveal">
+        <li><a href="https://article.pchome.net/info/10427.html" target="_blank" rel="noopener">小鹏汇天陆地航母公布三款车色：下半年量产交付，售价不超 200 万元</a><span>PChome · 2026-01-30</span></li>
+        <li><a href="https://cnfin.com/gs-lb/detail/20250724/4274370_1.html" target="_blank" rel="noopener">2026 年有望实现「陆地航母」国内量产交付——访小鹏汇天副总裁仇明全</a><span>新华财经 · 2025-07-24</span></li>
+        <li><a href="https://m.gasgoo.com/News/70430834.html" target="_blank" rel="noopener">小鹏汇天启动规模化试飞，飞行汽车量产进程提速</a><span>盖世汽车 · 2025-08-06</span></li>
+        <li><a href="https://m.gasgoo.com/newsflash/1920733024488656897.html" target="_blank" rel="noopener">小鹏汇天飞行汽车迈向量产的关键进展（PC 受理、TC 符合性确认）</a><span>盖世汽车 · 2025-05-09</span></li>
+        <li><a href="https://www.xiaopeng.com/news/company_news/5438.html" target="_blank" rel="noopener">小鹏汇天「陆地航母」飞行汽车海外首秀，计划 2026 年量产交付</a><span>小鹏汽车官网</span></li>
+        <li><a href="https://finance.sina.com.cn/roll/2025-01-08/doc-ineefzcv0511014.shtml" target="_blank" rel="noopener">小鹏汇天「陆地航母」收获超 3000 台预订订单</a><span>新浪财经 · 2025-01-08</span></li>
+        <li><a href="https://www.larazon.es/tecnologia-consumo/movilidad/el-coche-volador-modular-de-xpeng-ya-tiene-precio-y-colores-costara-menos-de-300-000-dolares-y-llegara-en-2026_202601306993d4ec9243cc133c4d3a50.html" target="_blank" rel="noopener">El coche volador modular de XPeng ya tiene precio y colores</a><span>La Razón · 2026-01-30</span></li>
+        <li><a href="https://www.carscoops.com/2026/02/xpeng-flying-minivan-drone-launch/" target="_blank" rel="noopener">You Can Now Buy A 2-Seater Drone That Comes With Its Own Giant Minivan Garage</a><span>Carscoops · 2026-02</span></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div>
+      <p class="footer__title">飞行汽车技术基础 · 课程作业</p>
+      <p class="footer__sub">作业一：技术 / 产品全方位调研与分析　|　作业二：全方位安全分析</p>
+      <p class="footer__meta">案例：小鹏汇天「陆地航母」（X3-F）　·　更新：2026-11-26</p>
+    </div>
+    <p class="footer__note">本页为课程作业，非官方资料；数据来自公开报道，不构成任何投资或购买建议。</p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
